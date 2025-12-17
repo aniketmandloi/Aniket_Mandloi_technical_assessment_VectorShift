@@ -2,12 +2,12 @@
 // Universal node component that renders any node type from the registry
 // Eliminates the need for separate component files for each node type
 
-import React from 'react';
-import { Typography } from '@mui/material';
-import { NodeCard } from './NodeCard';
-import { NodeFields } from './NodeFields';
-import { renderHandles } from './renderHandles';
-import { NODE_DEFS } from './registry';
+import React from "react";
+import { Typography } from "@mui/material";
+import { NodeCard } from "./NodeCard";
+import { NodeFields } from "./NodeFields";
+import { renderHandles } from "./renderHandles";
+import { NODE_DEFS } from "./registry";
 
 /**
  * GenericNode - Renders any node type based on its schema
@@ -34,25 +34,22 @@ export const GenericNode = ({ id, data, selected }) => {
     );
   }
 
-  const {
-    label,
-    icon,
-    accentColor,
-    handles,
-    fields,
-    renderBody,
-  } = nodeDef;
+  const { label, icon, accentColor, handles, fields, renderBody } = nodeDef;
 
   // Allow custom body rendering for special nodes (like Text with variables)
-  const bodyContent = renderBody
-    ? renderBody({ id, data })
-    : fields && fields.length > 0
-    ? <NodeFields nodeId={id} data={data} fieldsSchema={fields} />
-    : (
-      <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>
-        {nodeDef.description || 'No configuration needed'}
-      </Typography>
-    );
+  const bodyContent = renderBody ? (
+    renderBody({ id, data })
+  ) : fields && fields.length > 0 ? (
+    <NodeFields nodeId={id} data={data} fieldsSchema={fields} />
+  ) : (
+    <Typography
+      variant="body2"
+      color="text.secondary"
+      sx={{ fontStyle: "italic" }}
+    >
+      {nodeDef.description || "No configuration needed"}
+    </Typography>
+  );
 
   return (
     <>

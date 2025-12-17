@@ -2,9 +2,9 @@
 // Shared MUI-based card component for all nodes
 // Provides consistent styling, selection states, and header structure
 
-import React from 'react';
-import { Paper, Box, Typography } from '@mui/material';
-import * as Icons from '@mui/icons-material';
+import React from "react";
+import { Paper, Box, Typography } from "@mui/material";
+import * as Icons from "@mui/icons-material";
 
 /**
  * NodeCard - Reusable container for all node types
@@ -17,9 +17,9 @@ import * as Icons from '@mui/icons-material';
 export const NodeCard = ({
   title,
   icon,
-  accentColor = '#6366f1',
+  accentColor = "#6366f1",
   selected = false,
-  children
+  children,
 }) => {
   // Dynamically get the icon component
   const IconComponent = icon && Icons[icon];
@@ -30,15 +30,15 @@ export const NodeCard = ({
       sx={{
         width: 240,
         minHeight: 100,
-        backgroundColor: 'background.paper',
-        border: selected ? `2px solid ${accentColor}` : '1px solid',
-        borderColor: selected ? accentColor : 'divider',
+        backgroundColor: "background.paper",
+        border: selected ? `2px solid ${accentColor}` : "1px solid",
+        borderColor: selected ? accentColor : "divider",
         borderRadius: 2,
-        overflow: 'hidden',
-        transition: 'all 0.2s ease-in-out',
-        '&:hover': {
+        overflow: "hidden",
+        transition: "all 0.2s ease-in-out",
+        "&:hover": {
           boxShadow: 4,
-        }
+        },
       }}
     >
       {/* Header with icon and title */}
@@ -47,8 +47,8 @@ export const NodeCard = ({
           px: 2,
           py: 1,
           backgroundColor: accentColor,
-          display: 'flex',
-          alignItems: 'center',
+          display: "flex",
+          alignItems: "center",
           gap: 1,
         }}
       >
@@ -56,14 +56,14 @@ export const NodeCard = ({
           <IconComponent
             sx={{
               fontSize: 18,
-              color: 'white',
+              color: "white",
             }}
           />
         )}
         <Typography
           variant="subtitle2"
           sx={{
-            color: 'white',
+            color: "white",
             fontWeight: 600,
             letterSpacing: 0.5,
           }}
@@ -73,9 +73,7 @@ export const NodeCard = ({
       </Box>
 
       {/* Body content */}
-      <Box sx={{ p: 2 }}>
-        {children}
-      </Box>
+      <Box sx={{ p: 2 }}>{children}</Box>
     </Paper>
   );
 };

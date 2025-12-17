@@ -15,132 +15,304 @@
  */
 export const NODE_DEFS = {
   customInput: {
-    type: 'customInput',
-    label: 'Input',
-    accentColor: '#10b981', // green
-    icon: 'Input',
+    type: "customInput",
+    label: "Input",
+    accentColor: "#10b981", // green
+    icon: "Input",
     handles: [
       {
-        kind: 'source',
-        side: 'right',
-        idSuffix: 'value',
-      }
+        kind: "source",
+        side: "right",
+        idSuffix: "value",
+      },
     ],
     fields: [
       {
-        name: 'inputName',
-        label: 'Name',
-        input: 'text',
-        defaultValue: (nodeId) => nodeId.replace('customInput-', 'input_'),
+        name: "inputName",
+        label: "Name",
+        input: "text",
+        defaultValue: (nodeId) => nodeId.replace("customInput-", "input_"),
       },
       {
-        name: 'inputType',
-        label: 'Type',
-        input: 'select',
+        name: "inputType",
+        label: "Type",
+        input: "select",
         options: [
-          { value: 'Text', label: 'Text' },
-          { value: 'File', label: 'File' },
+          { value: "Text", label: "Text" },
+          { value: "File", label: "File" },
         ],
-        defaultValue: 'Text',
-      }
+        defaultValue: "Text",
+      },
     ],
     initialData: (nodeId) => ({
-      nodeType: 'customInput',
-      inputName: nodeId.replace('customInput-', 'input_'),
-      inputType: 'Text',
+      nodeType: "customInput",
+      inputName: nodeId.replace("customInput-", "input_"),
+      inputType: "Text",
     }),
   },
 
   llm: {
-    type: 'llm',
-    label: 'LLM',
-    accentColor: '#8b5cf6', // purple
-    icon: 'Psychology',
+    type: "llm",
+    label: "LLM",
+    accentColor: "#8b5cf6", // purple
+    icon: "Psychology",
     handles: [
       {
-        kind: 'target',
-        side: 'left',
-        idSuffix: 'system',
+        kind: "target",
+        side: "left",
+        idSuffix: "system",
         topPct: 33.33,
       },
       {
-        kind: 'target',
-        side: 'left',
-        idSuffix: 'prompt',
+        kind: "target",
+        side: "left",
+        idSuffix: "prompt",
         topPct: 66.67,
       },
       {
-        kind: 'source',
-        side: 'right',
-        idSuffix: 'response',
-      }
+        kind: "source",
+        side: "right",
+        idSuffix: "response",
+      },
     ],
     fields: [], // No editable fields for LLM node
     initialData: (nodeId) => ({
-      nodeType: 'llm',
+      nodeType: "llm",
     }),
   },
 
   customOutput: {
-    type: 'customOutput',
-    label: 'Output',
-    accentColor: '#3b82f6', // blue
-    icon: 'Output',
+    type: "customOutput",
+    label: "Output",
+    accentColor: "#3b82f6", // blue
+    icon: "Output",
     handles: [
       {
-        kind: 'target',
-        side: 'left',
-        idSuffix: 'value',
-      }
+        kind: "target",
+        side: "left",
+        idSuffix: "value",
+      },
     ],
     fields: [
       {
-        name: 'outputName',
-        label: 'Name',
-        input: 'text',
-        defaultValue: (nodeId) => nodeId.replace('customOutput-', 'output_'),
+        name: "outputName",
+        label: "Name",
+        input: "text",
+        defaultValue: (nodeId) => nodeId.replace("customOutput-", "output_"),
       },
       {
-        name: 'outputType',
-        label: 'Type',
-        input: 'select',
+        name: "outputType",
+        label: "Type",
+        input: "select",
         options: [
-          { value: 'Text', label: 'Text' },
-          { value: 'File', label: 'Image' },
+          { value: "Text", label: "Text" },
+          { value: "File", label: "Image" },
         ],
-        defaultValue: 'Text',
-      }
+        defaultValue: "Text",
+      },
     ],
     initialData: (nodeId) => ({
-      nodeType: 'customOutput',
-      outputName: nodeId.replace('customOutput-', 'output_'),
-      outputType: 'Text',
+      nodeType: "customOutput",
+      outputName: nodeId.replace("customOutput-", "output_"),
+      outputType: "Text",
     }),
   },
 
   text: {
-    type: 'text',
-    label: 'Text',
-    accentColor: '#f59e0b', // amber
-    icon: 'TextFields',
+    type: "text",
+    label: "Text",
+    accentColor: "#f59e0b", // amber
+    icon: "TextFields",
     handles: [
       {
-        kind: 'source',
-        side: 'right',
-        idSuffix: 'output',
-      }
+        kind: "source",
+        side: "right",
+        idSuffix: "output",
+      },
     ],
     fields: [
       {
-        name: 'text',
-        label: 'Text',
-        input: 'text',
-        defaultValue: '{{input}}',
-      }
+        name: "text",
+        label: "Text",
+        input: "text",
+        defaultValue: "{{input}}",
+      },
     ],
     initialData: (nodeId) => ({
-      nodeType: 'text',
-      text: '{{input}}',
+      nodeType: "text",
+      text: "{{input}}",
+    }),
+  },
+
+  // Phase 2: New nodes demonstrating abstraction
+
+  math: {
+    type: "math",
+    label: "Math",
+    accentColor: "#ec4899", // pink
+    icon: "Calculate",
+    handles: [
+      {
+        kind: "target",
+        side: "left",
+        idSuffix: "a",
+        topPct: 33.33,
+      },
+      {
+        kind: "target",
+        side: "left",
+        idSuffix: "b",
+        topPct: 66.67,
+      },
+      {
+        kind: "source",
+        side: "right",
+        idSuffix: "result",
+      },
+    ],
+    fields: [
+      {
+        name: "operation",
+        label: "Operation",
+        input: "select",
+        options: [
+          { value: "+", label: "Add (+)" },
+          { value: "-", label: "Subtract (−)" },
+          { value: "*", label: "Multiply (×)" },
+          { value: "/", label: "Divide (÷)" },
+        ],
+        defaultValue: "+",
+      },
+    ],
+    initialData: (nodeId) => ({
+      nodeType: "math",
+      operation: "+",
+    }),
+  },
+
+  merge: {
+    type: "merge",
+    label: "Merge",
+    accentColor: "#06b6d4", // cyan
+    icon: "CallMerge",
+    handles: [
+      {
+        kind: "target",
+        side: "left",
+        idSuffix: "in1",
+        topPct: 33.33,
+      },
+      {
+        kind: "target",
+        side: "left",
+        idSuffix: "in2",
+        topPct: 66.67,
+      },
+      {
+        kind: "source",
+        side: "right",
+        idSuffix: "out",
+      },
+    ],
+    fields: [], // No editable fields for merge node
+    initialData: (nodeId) => ({
+      nodeType: "merge",
+    }),
+  },
+
+  template: {
+    type: "template",
+    label: "Template",
+    accentColor: "#84cc16", // lime
+    icon: "Article",
+    handles: [
+      {
+        kind: "source",
+        side: "right",
+        idSuffix: "out",
+      },
+    ],
+    fields: [
+      {
+        name: "templateText",
+        label: "Template",
+        input: "multiline",
+        defaultValue: "Enter template text here...",
+      },
+    ],
+    initialData: (nodeId) => ({
+      nodeType: "template",
+      templateText: "Enter template text here...",
+    }),
+  },
+
+  httpRequest: {
+    type: "httpRequest",
+    label: "HTTP Request",
+    accentColor: "#f97316", // orange
+    icon: "Http",
+    handles: [
+      {
+        kind: "source",
+        side: "right",
+        idSuffix: "response",
+      },
+    ],
+    fields: [
+      {
+        name: "url",
+        label: "URL",
+        input: "text",
+        defaultValue: "https://api.example.com/endpoint",
+      },
+      {
+        name: "method",
+        label: "Method",
+        input: "select",
+        options: [
+          { value: "GET", label: "GET" },
+          { value: "POST", label: "POST" },
+          { value: "PUT", label: "PUT" },
+          { value: "DELETE", label: "DELETE" },
+        ],
+        defaultValue: "GET",
+      },
+    ],
+    initialData: (nodeId) => ({
+      nodeType: "httpRequest",
+      url: "https://api.example.com/endpoint",
+      method: "GET",
+    }),
+  },
+
+  delay: {
+    type: "delay",
+    label: "Delay",
+    accentColor: "#6366f1", // indigo
+    icon: "Schedule",
+    handles: [
+      {
+        kind: "target",
+        side: "left",
+        idSuffix: "in",
+      },
+      {
+        kind: "source",
+        side: "right",
+        idSuffix: "out",
+      },
+    ],
+    fields: [
+      {
+        name: "milliseconds",
+        label: "Delay (ms)",
+        input: "text",
+        defaultValue: "1000",
+      },
+    ],
+    initialData: (nodeId) => ({
+      nodeType: "delay",
+      milliseconds: "1000",
     }),
   },
 };
@@ -150,8 +322,14 @@ export const NODE_DEFS = {
  * Controls which nodes appear in the drag-and-drop palette
  */
 export const NODE_PALETTE = [
-  { type: 'customInput', label: 'Input', icon: 'Input' },
-  { type: 'llm', label: 'LLM', icon: 'Psychology' },
-  { type: 'customOutput', label: 'Output', icon: 'Output' },
-  { type: 'text', label: 'Text', icon: 'TextFields' },
+  { type: "customInput", label: "Input", icon: "Input" },
+  { type: "llm", label: "LLM", icon: "Psychology" },
+  { type: "customOutput", label: "Output", icon: "Output" },
+  { type: "text", label: "Text", icon: "TextFields" },
+  // Phase 2: New nodes
+  { type: "math", label: "Math", icon: "Calculate" },
+  { type: "merge", label: "Merge", icon: "CallMerge" },
+  { type: "template", label: "Template", icon: "Article" },
+  { type: "httpRequest", label: "HTTP Request", icon: "Http" },
+  { type: "delay", label: "Delay", icon: "Schedule" },
 ];
