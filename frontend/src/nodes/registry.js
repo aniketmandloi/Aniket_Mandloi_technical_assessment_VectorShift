@@ -2,6 +2,8 @@
 // Node registry containing schemas and palette configuration
 // This eliminates boilerplate and makes adding new nodes trivial
 
+import { TextNodeBody } from "./textNode";
+
 /**
  * NODE_DEFS: Master registry of all node types
  * Each entry defines the complete schema for a node type:
@@ -123,25 +125,17 @@ export const NODE_DEFS = {
     label: "Text",
     accentColor: "#f59e0b", // amber
     icon: "TextFields",
-    handles: [
-      {
-        kind: "source",
-        side: "right",
-        idSuffix: "output",
-      },
-    ],
-    fields: [
-      {
-        name: "text",
-        label: "Text",
-        input: "text",
-        defaultValue: "{{input}}",
-      },
-    ],
+    // Note: handles are managed dynamically by TextNodeBody
+    // Variable handles are created on the left for each {{variable}}
+    // Output handle is always on the right
+    handles: [],
+    fields: [], // Fields are rendered by custom renderBody
     initialData: (nodeId) => ({
       nodeType: "text",
       text: "{{input}}",
     }),
+    // Custom render body with auto-resize and dynamic variable handles
+    renderBody: TextNodeBody,
   },
 
   // Phase 2: New nodes demonstrating abstraction
