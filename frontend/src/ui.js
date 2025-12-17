@@ -3,11 +3,13 @@
 // --------------------------------------------------
 
 import { useState, useRef, useCallback } from "react";
+import { Paper } from "@mui/material";
 import ReactFlow, { Controls, Background, MiniMap } from "reactflow";
 import { useStore } from "./store";
 import { useShallow } from "zustand/react/shallow";
 import { GenericNode } from "./nodes/GenericNode";
 import { NODE_DEFS } from "./nodes/registry";
+import { ReactFlowGlobalStyles } from "./styles/reactflowGlobalStyles";
 
 import "reactflow/dist/style.css";
 
@@ -95,7 +97,18 @@ export const PipelineUI = () => {
 
   return (
     <>
-      <div ref={reactFlowWrapper} style={{ width: "100vw", height: "70vh" }}>
+      <ReactFlowGlobalStyles />
+      <Paper
+        ref={reactFlowWrapper}
+        elevation={0}
+        sx={{
+          width: "100%",
+          height: "100%",
+          borderRadius: 0,
+          overflow: "hidden",
+          backgroundColor: "#f5f7fa",
+        }}
+      >
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -110,11 +123,11 @@ export const PipelineUI = () => {
           snapGrid={[gridSize, gridSize]}
           connectionLineType="smoothstep"
         >
-          <Background color="#aaa" gap={gridSize} />
+          <Background color="#d1d5db" gap={gridSize} size={1} />
           <Controls />
           <MiniMap />
         </ReactFlow>
-      </div>
+      </Paper>
     </>
   );
 };

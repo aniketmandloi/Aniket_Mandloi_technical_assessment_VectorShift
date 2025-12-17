@@ -17,7 +17,7 @@ export const NODE_DEFS = {
   customInput: {
     type: "customInput",
     label: "Input",
-    accentColor: "#10b981", // green
+    accentColor: "#2563eb", // blue
     icon: "Input",
     handles: [
       {
@@ -84,7 +84,7 @@ export const NODE_DEFS = {
   customOutput: {
     type: "customOutput",
     label: "Output",
-    accentColor: "#3b82f6", // blue
+    accentColor: "#10b981", // green
     icon: "Output",
     handles: [
       {
@@ -288,7 +288,7 @@ export const NODE_DEFS = {
   delay: {
     type: "delay",
     label: "Delay",
-    accentColor: "#6366f1", // indigo
+    accentColor: "#a855f7", // violet
     icon: "Schedule",
     handles: [
       {
