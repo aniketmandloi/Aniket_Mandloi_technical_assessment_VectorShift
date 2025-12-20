@@ -14,7 +14,7 @@ export const PipelineToolbar = () => {
           variant="h6"
           sx={{
             fontWeight: 600,
-            color: "#111827",
+            color: "text.primary",
             fontSize: "0.875rem",
             mb: 1,
             textTransform: "uppercase",
@@ -23,11 +23,11 @@ export const PipelineToolbar = () => {
         >
           Nodes
         </Typography>
-        <Divider sx={{ borderColor: "#e5e7eb" }} />
+        <Divider sx={{ borderColor: "divider" }} />
         <Typography
           variant="caption"
           sx={{
-            color: "#6b7280",
+            color: "text.secondary",
             fontSize: "0.75rem",
             display: "block",
             mt: 1,

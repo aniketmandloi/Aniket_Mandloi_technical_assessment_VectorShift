@@ -31,56 +31,47 @@ export const NodeCard = ({
         position: "relative",
 
         // Layered background with subtle gradient
-        background: selected
-          ? `linear-gradient(135deg, ${accentColor}08 0%, #ffffff 100%)`
-          : "linear-gradient(135deg, #ffffff 0%, #fafafa 100%)",
+        background: (theme) => selected
+          ? theme.palette.mode === 'light'
+            ? `linear-gradient(135deg, ${accentColor}08 0%, #ffffff 100%)`
+            : `linear-gradient(135deg, ${accentColor}12 0%, #1e293b 100%)`
+          : theme.palette.mode === 'light'
+            ? "linear-gradient(135deg, #ffffff 0%, #fafafa 100%)"
+            : "linear-gradient(135deg, #1e293b 0%, #334155 100%)",
 
         // Sophisticated border system
-        border: selected
+        border: (theme) => selected
           ? `2px solid ${accentColor}`
-          : "1.5px solid #e2e8f0",
+          : `1.5px solid ${theme.palette.divider}`,
         borderRadius: 3,
 
         // Multi-layer shadow system for depth
-        boxShadow: selected
-          ? `
-            0 0 0 3px ${accentColor}15,
-            0 10px 25px -5px ${accentColor}30,
-            0 4px 12px -2px ${accentColor}20
-          `
-          : `
-            0 1px 3px 0 rgba(15, 23, 42, 0.08),
-            0 0 0 1px rgba(15, 23, 42, 0.02)
-          `,
+        boxShadow: (theme) => selected
+          ? `0 0 0 3px ${accentColor}15, 0 10px 25px -5px ${accentColor}30, 0 4px 12px -2px ${accentColor}20`
+          : theme.palette.mode === 'light'
+            ? `0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.02)`
+            : `0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05)`,
 
         // Smooth transitions
         transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
 
         "&:hover": {
-          borderColor: selected ? accentColor : "#cbd5e1",
-          boxShadow: selected
-            ? `
-              0 0 0 3px ${accentColor}20,
-              0 12px 30px -6px ${accentColor}35,
-              0 6px 16px -4px ${accentColor}25
-            `
-            : `
-              0 4px 12px -2px rgba(15, 23, 42, 0.12),
-              0 2px 8px -2px rgba(15, 23, 42, 0.08)
-            `,
+          borderColor: (theme) => selected ? accentColor : theme.palette.mode === 'light' ? "#cbd5e1" : "#475569",
+          boxShadow: (theme) => selected
+            ? `0 0 0 3px ${accentColor}20, 0 12px 30px -6px ${accentColor}35, 0 6px 16px -4px ${accentColor}25`
+            : theme.palette.mode === 'light'
+              ? `0 4px 12px -2px rgba(15, 23, 42, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.08)`
+              : `0 4px 12px -2px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.3)`,
           transform: "translateY(-1px)",
         },
 
         "&:active": {
           transform: "translateY(0)",
-          boxShadow: selected
-            ? `
-              0 0 0 3px ${accentColor}15,
-              0 4px 12px -2px ${accentColor}25
-            `
-            : `
-              0 1px 4px 0 rgba(15, 23, 42, 0.1)
-            `,
+          boxShadow: (theme) => selected
+            ? `0 0 0 3px ${accentColor}15, 0 4px 12px -2px ${accentColor}25`
+            : theme.palette.mode === 'light'
+              ? `0 1px 4px 0 rgba(15, 23, 42, 0.1)`
+              : `0 1px 4px 0 rgba(0, 0, 0, 0.4)`,
         },
       }}
     >
@@ -90,7 +81,9 @@ export const NodeCard = ({
           px: 2.5,
           py: 2,
           borderBottom: "1.5px solid",
-          borderColor: selected ? `${accentColor}20` : "#f1f5f9",
+          borderColor: (theme) => selected
+            ? `${accentColor}20`
+            : theme.palette.mode === 'light' ? "#f1f5f9" : "#0f172a",
 
           // Subtle gradient for visual interest
           background: `linear-gradient(180deg,
@@ -143,7 +136,7 @@ export const NodeCard = ({
         <Typography
           variant="subtitle2"
           sx={{
-            color: "#0f172a",
+            color: "text.primary",
             fontWeight: 700,
             fontSize: "0.9375rem",
             letterSpacing: "-0.01em",
@@ -157,12 +150,14 @@ export const NodeCard = ({
       <Box
         sx={{
           p: 2.5,
-          backgroundColor: "#ffffff",
+          backgroundColor: "background.paper",
           borderBottomLeftRadius: 12,
           borderBottomRightRadius: 12,
 
           // Subtle inner shadow for depth
-          boxShadow: "inset 0 1px 0 0 rgba(15, 23, 42, 0.03)",
+          boxShadow: (theme) => theme.palette.mode === 'light'
+            ? "inset 0 1px 0 0 rgba(15, 23, 42, 0.03)"
+            : "inset 0 1px 0 0 rgba(255, 255, 255, 0.05)",
         }}
       >
         {children}

@@ -71,11 +71,13 @@ export const RightBuildPanel = () => {
         display: "flex",
         flexDirection: "column",
         borderRadius: 0,
-        borderLeft: "1.5px solid #e2e8f0",
+        borderLeft: (theme) => `1.5px solid ${theme.palette.divider}`,
         overflow: "auto",
 
         // Subtle gradient background
-        background: "linear-gradient(180deg, #fafafa 0%, #f8fafc 100%)",
+        background: (theme) => theme.palette.mode === 'light'
+          ? "linear-gradient(180deg, #fafafa 0%, #f8fafc 100%)"
+          : "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)",
 
         // Custom scrollbar styling
         "&::-webkit-scrollbar": {
@@ -85,10 +87,10 @@ export const RightBuildPanel = () => {
           backgroundColor: "transparent",
         },
         "&::-webkit-scrollbar-thumb": {
-          backgroundColor: "#cbd5e1",
+          backgroundColor: (theme) => theme.palette.mode === 'light' ? "#cbd5e1" : "#475569",
           borderRadius: 4,
           "&:hover": {
-            backgroundColor: "#94a3b8",
+            backgroundColor: "text.tertiary",
           },
         },
       }}
@@ -97,13 +99,17 @@ export const RightBuildPanel = () => {
       <Box
         sx={{
           p: 3,
-          borderBottom: "1.5px solid #e2e8f0",
+          borderBottom: (theme) => `1.5px solid ${theme.palette.divider}`,
 
           // Subtle gradient
-          background: "linear-gradient(180deg, #ffffff 0%, #fafafa 100%)",
+          background: (theme) => theme.palette.mode === 'light'
+            ? "linear-gradient(180deg, #ffffff 0%, #fafafa 100%)"
+            : "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)",
 
           // Subtle shadow for elevation
-          boxShadow: "0 2px 8px -2px rgba(15, 23, 42, 0.06)",
+          boxShadow: (theme) => theme.palette.mode === 'light'
+            ? "0 2px 8px -2px rgba(15, 23, 42, 0.06)"
+            : "0 2px 8px -2px rgba(0, 0, 0, 0.3)",
 
           // Sticky header
           position: "sticky",
@@ -116,7 +122,7 @@ export const RightBuildPanel = () => {
           sx={{
             fontWeight: 700,
             fontSize: "1.125rem",
-            color: "#0f172a",
+            color: "text.primary",
             letterSpacing: "-0.01em",
           }}
         >
@@ -125,7 +131,7 @@ export const RightBuildPanel = () => {
         <Typography
           variant="caption"
           sx={{
-            color: "#64748b",
+            color: "text.secondary",
             display: "block",
             mt: 0.75,
             fontSize: "0.8125rem",
@@ -149,7 +155,7 @@ export const RightBuildPanel = () => {
             variant="subtitle2"
             sx={{
               fontWeight: 600,
-              color: "#64748b",
+              color: "text.secondary",
               fontSize: "0.75rem",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
@@ -164,8 +170,8 @@ export const RightBuildPanel = () => {
               height: 18,
               fontSize: "0.625rem",
               fontWeight: 600,
-              backgroundColor: "#eef2ff",
-              color: "#4f46e5",
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? "#eef2ff" : "#312e81",
+              color: "primary.main",
             }}
           />
         </Box>
@@ -180,38 +186,42 @@ export const RightBuildPanel = () => {
                 borderRadius: 2.5,
 
                 // Gradient background
-                background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+                background: (theme) => theme.palette.mode === 'light'
+                  ? "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)"
+                  : "linear-gradient(135deg, #1e293b 0%, #334155 100%)",
 
-                border: "1.5px solid #e2e8f0",
+                border: (theme) => `1.5px solid ${theme.palette.divider}`,
 
                 cursor: "grab",
 
                 // Multi-layer shadow
-                boxShadow: `
-                  0 1px 3px 0 rgba(15, 23, 42, 0.06),
-                  0 0 0 1px rgba(15, 23, 42, 0.02)
-                `,
+                boxShadow: (theme) => theme.palette.mode === 'light'
+                  ? `0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.02)`
+                  : `0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05)`,
 
                 transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
 
                 "&:hover": {
-                  borderColor: "#4f46e5",
-                  background: "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)",
-                  boxShadow: `
-                    0 4px 12px -2px rgba(79, 70, 229, 0.15),
-                    0 2px 6px -2px rgba(79, 70, 229, 0.1)
-                  `,
+                  borderColor: "primary.main",
+                  background: (theme) => theme.palette.mode === 'light'
+                    ? "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)"
+                    : "linear-gradient(135deg, #312e81 0%, #1e293b 100%)",
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? `0 4px 12px -2px rgba(79, 70, 229, 0.15), 0 2px 6px -2px rgba(79, 70, 229, 0.1)`
+                    : `0 4px 12px -2px rgba(99, 102, 241, 0.25), 0 2px 6px -2px rgba(99, 102, 241, 0.15)`,
                   transform: "translateX(4px)",
                 },
 
                 "&:active": {
                   cursor: "grabbing",
                   transform: "scale(0.98) translateX(2px)",
-                  boxShadow: "0 1px 4px 0 rgba(15, 23, 42, 0.08)",
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? "0 1px 4px 0 rgba(15, 23, 42, 0.08)"
+                    : "0 1px 4px 0 rgba(0, 0, 0, 0.4)",
                 },
               }}
             >
-              <ListItemIcon sx={{ minWidth: 36, color: "#64748b" }}>
+              <ListItemIcon sx={{ minWidth: 36, color: "text.secondary" }}>
                 {rule.icon}
               </ListItemIcon>
               <ListItemText
@@ -219,7 +229,7 @@ export const RightBuildPanel = () => {
                 primaryTypographyProps={{
                   fontSize: "0.9375rem",
                   fontWeight: 600,
-                  color: "#0f172a",
+                  color: "text.primary",
                   letterSpacing: "-0.005em",
                 }}
               />
@@ -228,7 +238,7 @@ export const RightBuildPanel = () => {
         </List>
       </Box>
 
-      <Divider sx={{ borderColor: "#e2e8f0" }} />
+      <Divider sx={{ borderColor: "divider" }} />
 
       {/* Actions Section */}
       <Box sx={{ p: 2 }}>
@@ -237,7 +247,7 @@ export const RightBuildPanel = () => {
           sx={{
             mb: 1.5,
             fontWeight: 600,
-            color: "#64748b",
+            color: "text.secondary",
             fontSize: "0.75rem",
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -256,38 +266,42 @@ export const RightBuildPanel = () => {
                 borderRadius: 2.5,
 
                 // Gradient background
-                background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+                background: (theme) => theme.palette.mode === 'light'
+                  ? "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)"
+                  : "linear-gradient(135deg, #1e293b 0%, #334155 100%)",
 
-                border: "1.5px solid #e2e8f0",
+                border: (theme) => `1.5px solid ${theme.palette.divider}`,
 
                 cursor: "grab",
 
                 // Multi-layer shadow
-                boxShadow: `
-                  0 1px 3px 0 rgba(15, 23, 42, 0.06),
-                  0 0 0 1px rgba(15, 23, 42, 0.02)
-                `,
+                boxShadow: (theme) => theme.palette.mode === 'light'
+                  ? `0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.02)`
+                  : `0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05)`,
 
                 transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
 
                 "&:hover": {
-                  borderColor: "#4f46e5",
-                  background: "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)",
-                  boxShadow: `
-                    0 4px 12px -2px rgba(79, 70, 229, 0.15),
-                    0 2px 6px -2px rgba(79, 70, 229, 0.1)
-                  `,
+                  borderColor: "primary.main",
+                  background: (theme) => theme.palette.mode === 'light'
+                    ? "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)"
+                    : "linear-gradient(135deg, #312e81 0%, #1e293b 100%)",
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? `0 4px 12px -2px rgba(79, 70, 229, 0.15), 0 2px 6px -2px rgba(79, 70, 229, 0.1)`
+                    : `0 4px 12px -2px rgba(99, 102, 241, 0.25), 0 2px 6px -2px rgba(99, 102, 241, 0.15)`,
                   transform: "translateX(4px)",
                 },
 
                 "&:active": {
                   cursor: "grabbing",
                   transform: "scale(0.98) translateX(2px)",
-                  boxShadow: "0 1px 4px 0 rgba(15, 23, 42, 0.08)",
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? "0 1px 4px 0 rgba(15, 23, 42, 0.08)"
+                    : "0 1px 4px 0 rgba(0, 0, 0, 0.4)",
                 },
               }}
             >
-              <ListItemIcon sx={{ minWidth: 36, color: "#64748b" }}>
+              <ListItemIcon sx={{ minWidth: 36, color: "text.secondary" }}>
                 {action.icon}
               </ListItemIcon>
               <ListItemText
@@ -295,7 +309,7 @@ export const RightBuildPanel = () => {
                 primaryTypographyProps={{
                   fontSize: "0.9375rem",
                   fontWeight: 600,
-                  color: "#0f172a",
+                  color: "text.primary",
                   letterSpacing: "-0.005em",
                 }}
               />

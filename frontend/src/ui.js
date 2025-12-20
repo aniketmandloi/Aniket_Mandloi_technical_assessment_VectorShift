@@ -3,7 +3,7 @@
 // --------------------------------------------------
 
 import { useState, useRef, useCallback } from "react";
-import { Paper } from "@mui/material";
+import { Paper, useTheme } from "@mui/material";
 import ReactFlow, { Controls, Background, MiniMap } from "reactflow";
 import { useStore } from "./store";
 import { useShallow } from "zustand/react/shallow";
@@ -33,6 +33,7 @@ const selector = (state) => ({
 });
 
 export const PipelineUI = () => {
+  const theme = useTheme();
   const reactFlowWrapper = useRef(null);
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
   const {
@@ -106,7 +107,7 @@ export const PipelineUI = () => {
           height: "100%",
           borderRadius: 0,
           overflow: "hidden",
-          backgroundColor: "#f8fafc",
+          backgroundColor: "background.default",
         }}
       >
         <ReactFlow
@@ -124,7 +125,7 @@ export const PipelineUI = () => {
           connectionLineType="smoothstep"
         >
           <Background
-            color="#cbd5e1"
+            color={theme.palette.mode === 'light' ? "#cbd5e1" : "#475569"}
             gap={gridSize}
             size={1.5}
             variant="dots"

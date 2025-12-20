@@ -6,8 +6,10 @@ export const BottomBrandingBar = () => {
       sx={{
         height: 56,
 
-        // Sophisticated dark gradient
-        background: "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)",
+        // Sophisticated dark gradient (always dark for contrast in both modes)
+        background: (theme) => theme.palette.mode === 'light'
+          ? "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)"
+          : "linear-gradient(135deg, #0f172a 0%, #020617 100%)",
 
         display: "flex",
         alignItems: "center",
@@ -15,7 +17,9 @@ export const BottomBrandingBar = () => {
         gap: 1.5,
 
         // Enhanced border
-        borderTop: "1.5px solid #334155",
+        borderTop: (theme) => theme.palette.mode === 'light'
+          ? "1.5px solid #334155"
+          : "1.5px solid #1e293b",
 
         // Subtle inner glow
         boxShadow: "inset 0 1px 0 0 rgba(255, 255, 255, 0.05)",

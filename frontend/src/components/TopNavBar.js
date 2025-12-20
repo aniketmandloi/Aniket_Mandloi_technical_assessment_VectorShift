@@ -10,6 +10,7 @@ import {
   Link,
 } from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
+import { ThemeToggleButton } from "./ThemeToggleButton";
 
 export const TopNavBar = () => {
   const currentDate = new Date();
@@ -29,12 +30,18 @@ export const TopNavBar = () => {
       position="static"
       elevation={0}
       sx={{
-        background: "linear-gradient(180deg, #ffffff 0%, #fafafa 100%)",
+        background: (theme) => theme.palette.mode === 'light'
+          ? "linear-gradient(180deg, #ffffff 0%, #fafafa 100%)"
+          : "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)",
         backdropFilter: "blur(8px)",
-        backgroundColor: "rgba(255, 255, 255, 0.9)",
-        borderBottom: "1.5px solid #e2e8f0",
-        boxShadow: "0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px 0 rgba(15, 23, 42, 0.02)",
-        color: "#0f172a",
+        backgroundColor: (theme) => theme.palette.mode === 'light'
+          ? "rgba(255, 255, 255, 0.9)"
+          : "rgba(30, 41, 59, 0.9)",
+        borderBottom: (theme) => `1.5px solid ${theme.palette.divider}`,
+        boxShadow: (theme) => theme.palette.mode === 'light'
+          ? "0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px 0 rgba(15, 23, 42, 0.02)"
+          : "0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2)",
+        color: (theme) => theme.palette.text.primary,
       }}
     >
       <Toolbar sx={{ minHeight: "64px", px: 3, gap: 3 }}>
@@ -42,7 +49,7 @@ export const TopNavBar = () => {
         <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
           <Breadcrumbs
             separator={
-              <NavigateNextIcon fontSize="small" sx={{ color: "#9ca3af" }} />
+              <NavigateNextIcon fontSize="small" sx={{ color: "text.tertiary" }} />
             }
             sx={{
               "& .MuiBreadcrumbs-separator": { mx: 0.5 },
@@ -53,10 +60,10 @@ export const TopNavBar = () => {
               href="#"
               underline="hover"
               sx={{
-                color: "#64748b",
+                color: "text.secondary",
                 fontSize: "0.875rem",
                 "&:hover": {
-                  color: "#4f46e5",
+                  color: "primary.main",
                 },
               }}
             >
@@ -64,7 +71,7 @@ export const TopNavBar = () => {
             </Link>
             <Typography
               sx={{
-                color: "#0f172a",
+                color: "text.primary",
                 fontSize: "0.875rem",
                 fontWeight: 500,
               }}
@@ -77,7 +84,7 @@ export const TopNavBar = () => {
             sx={{
               fontWeight: 700,
               fontSize: "1.125rem",
-              color: "#0f172a",
+              color: "text.primary",
               letterSpacing: "-0.01em",
             }}
           >
@@ -101,20 +108,19 @@ export const TopNavBar = () => {
                 textTransform: "none",
                 fontSize: "0.9375rem",
                 fontWeight: 600,
-                color: "#64748b",
+                color: "text.secondary",
                 borderRadius: 2,
                 transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
                 "&:hover": {
-                  color: "#4f46e5",
-                  backgroundColor: "#eef2ff",
+                  color: "primary.main",
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? "#eef2ff" : "#312e81",
                 },
                 "&.Mui-selected": {
-                  color: "#4f46e5",
-                  backgroundColor: "#eef2ff",
-                  boxShadow: `
-                    inset 0 2px 4px 0 rgba(79, 70, 229, 0.08),
-                    0 1px 2px 0 rgba(79, 70, 229, 0.06)
-                  `,
+                  color: "primary.main",
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? "#eef2ff" : "#312e81",
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? `inset 0 2px 4px 0 rgba(79, 70, 229, 0.08), 0 1px 2px 0 rgba(79, 70, 229, 0.06)`
+                    : `inset 0 2px 4px 0 rgba(99, 102, 241, 0.15), 0 1px 2px 0 rgba(99, 102, 241, 0.1)`,
                 },
               },
               "& .MuiTabs-indicator": {
@@ -129,14 +135,15 @@ export const TopNavBar = () => {
 
         {/* Right: Action Buttons */}
         <Box sx={{ display: "flex", gap: 1.5 }}>
+          <ThemeToggleButton />
           <Button
             variant="outlined"
             sx={{
-              color: "#64748b",
-              borderColor: "#cbd5e1",
+              color: "text.secondary",
+              borderColor: (theme) => theme.palette.mode === 'light' ? "#cbd5e1" : "#475569",
               "&:hover": {
-                borderColor: "#94a3b8",
-                backgroundColor: "#f8fafc",
+                borderColor: "text.tertiary",
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? "#f8fafc" : "#334155",
               },
             }}
           >
@@ -179,8 +186,8 @@ export const TopNavBar = () => {
             variant="outlined"
             disabled
             sx={{
-              color: "#94a3b8",
-              borderColor: "#e2e8f0",
+              color: "text.tertiary",
+              borderColor: "divider",
             }}
           >
             Draft

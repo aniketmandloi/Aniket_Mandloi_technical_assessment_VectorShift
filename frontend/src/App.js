@@ -28,7 +28,7 @@ function App() {
             borderRight: "1px solid",
             borderColor: "divider",
             overflowY: "auto",
-            backgroundColor: "#fafafa",
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? "#fafafa" : "#1e293b",
           }}
         >
           <PipelineToolbar />
