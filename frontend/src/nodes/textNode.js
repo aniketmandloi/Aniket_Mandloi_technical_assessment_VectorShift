@@ -55,10 +55,6 @@ export const TextNodeBody = ({ id, data }) => {
 
   const currentText = data?.text || "";
 
-  // Calculate rows dynamically based on line count
-  const lineCount = currentText.split("\n").length;
-  const calculatedRows = Math.max(3, Math.min(lineCount + 1, 12)); // 3-12 rows
-
   // Update variables when text changes
   useEffect(() => {
     const newVariables = extractVariables(currentText);
@@ -134,7 +130,8 @@ export const TextNodeBody = ({ id, data }) => {
         value={currentText}
         onChange={handleTextChange}
         multiline
-        rows={calculatedRows}
+        minRows={3}
+        maxRows={12}
         fullWidth
         size="small"
         placeholder="Enter text with {{variables}}"
@@ -146,6 +143,7 @@ export const TextNodeBody = ({ id, data }) => {
           "& textarea": {
             resize: "none",
             lineHeight: "1.5",
+            overflow: "auto !important",
           },
         }}
       />
