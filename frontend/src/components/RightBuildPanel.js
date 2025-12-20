@@ -71,25 +71,53 @@ export const RightBuildPanel = () => {
         display: "flex",
         flexDirection: "column",
         borderRadius: 0,
-        borderLeft: "1px solid #e5e7eb",
+        borderLeft: "1.5px solid #e2e8f0",
         overflow: "auto",
-        backgroundColor: "#fafafa",
+
+        // Subtle gradient background
+        background: "linear-gradient(180deg, #fafafa 0%, #f8fafc 100%)",
+
+        // Custom scrollbar styling
+        "&::-webkit-scrollbar": {
+          width: 8,
+        },
+        "&::-webkit-scrollbar-track": {
+          backgroundColor: "transparent",
+        },
+        "&::-webkit-scrollbar-thumb": {
+          backgroundColor: "#cbd5e1",
+          borderRadius: 4,
+          "&:hover": {
+            backgroundColor: "#94a3b8",
+          },
+        },
       }}
     >
-      {/* Header */}
+      {/* Header with elevation */}
       <Box
         sx={{
-          p: 2.5,
-          borderBottom: "1px solid #e5e7eb",
-          backgroundColor: "#ffffff",
+          p: 3,
+          borderBottom: "1.5px solid #e2e8f0",
+
+          // Subtle gradient
+          background: "linear-gradient(180deg, #ffffff 0%, #fafafa 100%)",
+
+          // Subtle shadow for elevation
+          boxShadow: "0 2px 8px -2px rgba(15, 23, 42, 0.06)",
+
+          // Sticky header
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
         }}
       >
         <Typography
           variant="h6"
           sx={{
-            fontWeight: 600,
-            fontSize: "1rem",
-            color: "#111827",
+            fontWeight: 700,
+            fontSize: "1.125rem",
+            color: "#0f172a",
+            letterSpacing: "-0.01em",
           }}
         >
           Build
@@ -97,12 +125,13 @@ export const RightBuildPanel = () => {
         <Typography
           variant="caption"
           sx={{
-            color: "#6b7280",
+            color: "#64748b",
             display: "block",
-            mt: 0.5,
+            mt: 0.75,
+            fontSize: "0.8125rem",
           }}
         >
-          Drag block into the workflow
+          Drag blocks into the workflow
         </Typography>
       </Box>
 
@@ -120,7 +149,7 @@ export const RightBuildPanel = () => {
             variant="subtitle2"
             sx={{
               fontWeight: 600,
-              color: "#6b7280",
+              color: "#64748b",
               fontSize: "0.75rem",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
@@ -135,8 +164,8 @@ export const RightBuildPanel = () => {
               height: 18,
               fontSize: "0.625rem",
               fontWeight: 600,
-              backgroundColor: "#dbeafe",
-              color: "#2563eb",
+              backgroundColor: "#eef2ff",
+              color: "#4f46e5",
             }}
           />
         </Box>
@@ -145,32 +174,53 @@ export const RightBuildPanel = () => {
             <ListItem
               key={rule.id}
               sx={{
-                px: 2,
-                py: 1.5,
-                bgcolor: "#ffffff",
-                mb: 0.5,
-                borderRadius: 1,
-                border: "1px solid #e5e7eb",
+                px: 2.5,
+                py: 2,
+                mb: 1,
+                borderRadius: 2.5,
+
+                // Gradient background
+                background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+
+                border: "1.5px solid #e2e8f0",
+
                 cursor: "grab",
-                transition: "all 0.2s ease",
+
+                // Multi-layer shadow
+                boxShadow: `
+                  0 1px 3px 0 rgba(15, 23, 42, 0.06),
+                  0 0 0 1px rgba(15, 23, 42, 0.02)
+                `,
+
+                transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+
                 "&:hover": {
-                  borderColor: "#2563eb",
-                  boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1)",
+                  borderColor: "#4f46e5",
+                  background: "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)",
+                  boxShadow: `
+                    0 4px 12px -2px rgba(79, 70, 229, 0.15),
+                    0 2px 6px -2px rgba(79, 70, 229, 0.1)
+                  `,
+                  transform: "translateX(4px)",
                 },
+
                 "&:active": {
                   cursor: "grabbing",
+                  transform: "scale(0.98) translateX(2px)",
+                  boxShadow: "0 1px 4px 0 rgba(15, 23, 42, 0.08)",
                 },
               }}
             >
-              <ListItemIcon sx={{ minWidth: 36, color: "#6b7280" }}>
+              <ListItemIcon sx={{ minWidth: 36, color: "#64748b" }}>
                 {rule.icon}
               </ListItemIcon>
               <ListItemText
                 primary={rule.name}
                 primaryTypographyProps={{
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  color: "#111827",
+                  fontSize: "0.9375rem",
+                  fontWeight: 600,
+                  color: "#0f172a",
+                  letterSpacing: "-0.005em",
                 }}
               />
             </ListItem>
@@ -178,7 +228,7 @@ export const RightBuildPanel = () => {
         </List>
       </Box>
 
-      <Divider sx={{ borderColor: "#e5e7eb" }} />
+      <Divider sx={{ borderColor: "#e2e8f0" }} />
 
       {/* Actions Section */}
       <Box sx={{ p: 2 }}>
@@ -187,7 +237,7 @@ export const RightBuildPanel = () => {
           sx={{
             mb: 1.5,
             fontWeight: 600,
-            color: "#6b7280",
+            color: "#64748b",
             fontSize: "0.75rem",
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -200,32 +250,53 @@ export const RightBuildPanel = () => {
             <ListItem
               key={action.id}
               sx={{
-                px: 2,
-                py: 1.5,
-                bgcolor: "#ffffff",
-                mb: 0.5,
-                borderRadius: 1,
-                border: "1px solid #e5e7eb",
+                px: 2.5,
+                py: 2,
+                mb: 1,
+                borderRadius: 2.5,
+
+                // Gradient background
+                background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+
+                border: "1.5px solid #e2e8f0",
+
                 cursor: "grab",
-                transition: "all 0.2s ease",
+
+                // Multi-layer shadow
+                boxShadow: `
+                  0 1px 3px 0 rgba(15, 23, 42, 0.06),
+                  0 0 0 1px rgba(15, 23, 42, 0.02)
+                `,
+
+                transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+
                 "&:hover": {
-                  borderColor: "#2563eb",
-                  boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1)",
+                  borderColor: "#4f46e5",
+                  background: "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)",
+                  boxShadow: `
+                    0 4px 12px -2px rgba(79, 70, 229, 0.15),
+                    0 2px 6px -2px rgba(79, 70, 229, 0.1)
+                  `,
+                  transform: "translateX(4px)",
                 },
+
                 "&:active": {
                   cursor: "grabbing",
+                  transform: "scale(0.98) translateX(2px)",
+                  boxShadow: "0 1px 4px 0 rgba(15, 23, 42, 0.08)",
                 },
               }}
             >
-              <ListItemIcon sx={{ minWidth: 36, color: "#6b7280" }}>
+              <ListItemIcon sx={{ minWidth: 36, color: "#64748b" }}>
                 {action.icon}
               </ListItemIcon>
               <ListItemText
                 primary={action.name}
                 primaryTypographyProps={{
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  color: "#111827",
+                  fontSize: "0.9375rem",
+                  fontWeight: 600,
+                  color: "#0f172a",
+                  letterSpacing: "-0.005em",
                 }}
               />
             </ListItem>

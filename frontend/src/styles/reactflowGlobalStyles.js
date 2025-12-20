@@ -6,9 +6,9 @@ import { GlobalStyles } from "@mui/material";
 export const ReactFlowGlobalStyles = () => (
   <GlobalStyles
     styles={{
-      // Canvas background
+      // Canvas background with subtle gradient
       ".react-flow": {
-        backgroundColor: "#f5f7fa",
+        background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
       },
 
       // Node selection - no default ring (NodeCard handles it)
@@ -18,16 +18,17 @@ export const ReactFlowGlobalStyles = () => (
         },
       },
 
-      // Handle styling - clean circles
+      // Handle styling - premium circles with glow
       ".react-flow__handle": {
-        width: "12px",
-        height: "12px",
-        border: "2px solid #ffffff",
+        width: "14px",
+        height: "14px",
+        border: "2.5px solid #ffffff",
         borderRadius: "50%",
-        transition: "all 0.2s ease",
+        boxShadow: "0 2px 8px -2px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(15, 23, 42, 0.1)",
+        transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
         "&:hover": {
-          transform: "scale(1.3)",
-          boxShadow: "0 2px 4px rgb(0 0 0 / 0.2)",
+          transform: "scale(1.4)",
+          boxShadow: "0 4px 12px -2px rgba(15, 23, 42, 0.4), 0 0 0 2px rgba(255, 255, 255, 1)",
         },
       },
 
@@ -41,81 +42,137 @@ export const ReactFlowGlobalStyles = () => (
         transform: "translateY(-50%)",
       },
 
-      // Source handles (blue)
-      ".react-flow__handle-right": {
-        backgroundColor: "#2563eb",
+      // Source handles (gradient green)
+      ".react-flow__handle-right, .react-flow__handle.source": {
+        background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+        "&:hover": {
+          boxShadow: `
+            0 4px 12px -2px rgba(16, 185, 129, 0.5),
+            0 0 0 2px rgba(255, 255, 255, 1),
+            0 0 0 4px rgba(16, 185, 129, 0.2)
+          `,
+        },
       },
 
-      // Target handles (green)
-      ".react-flow__handle-left": {
-        backgroundColor: "#10b981",
+      // Target handles (gradient indigo)
+      ".react-flow__handle-left, .react-flow__handle.target": {
+        background: "linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)",
+        "&:hover": {
+          boxShadow: `
+            0 4px 12px -2px rgba(79, 70, 229, 0.5),
+            0 0 0 2px rgba(255, 255, 255, 1),
+            0 0 0 4px rgba(79, 70, 229, 0.2)
+          `,
+        },
       },
 
-      // Edge styling - professional gray connections
+      // Edge styling - sophisticated connections
       ".react-flow__edge-path": {
-        stroke: "#9ca3af",
-        strokeWidth: 2,
+        stroke: "#94a3b8",
+        strokeWidth: 2.5,
+        transition: "all 0.25s ease",
       },
 
       ".react-flow__edge": {
         "&.selected .react-flow__edge-path": {
-          stroke: "#2563eb",
-          strokeWidth: 2.5,
+          stroke: "#4f46e5",
+          strokeWidth: 3,
+          strokeDasharray: "8, 4",
+          animation: "dash 20s linear infinite",
+        },
+        "&:hover .react-flow__edge-path": {
+          stroke: "#4f46e5",
+          strokeWidth: 3,
         },
         "&.animated .react-flow__edge-path": {
           strokeDasharray: "5, 5",
+          animation: "dash 0.5s linear infinite",
         },
       },
 
-      // Connection line (while dragging) - blue
-      ".react-flow__connectionline": {
-        stroke: "#2563eb",
-        strokeWidth: 2,
+      // Dash animation keyframes
+      "@keyframes dash": {
+        to: {
+          strokeDashoffset: "-1000",
+        },
       },
 
-      // Controls styling - clean, modern
+      // Connection line (while dragging) - gradient
+      ".react-flow__connectionline": {
+        stroke: "#4f46e5",
+        strokeWidth: 2.5,
+        strokeDasharray: "8, 4",
+        animation: "dash 0.5s linear infinite",
+      },
+
+      // Controls styling - premium panel
       ".react-flow__controls": {
-        backgroundColor: "#ffffff",
-        border: "1px solid #e5e7eb",
-        borderRadius: 8,
-        boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+        background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+        border: "1.5px solid #e2e8f0",
+        borderRadius: 12,
+        boxShadow: `
+          0 8px 20px -4px rgba(15, 23, 42, 0.12),
+          0 4px 12px -2px rgba(15, 23, 42, 0.08)
+        `,
+        backdropFilter: "blur(8px)",
+        backgroundColor: "rgba(255, 255, 255, 0.9)",
         button: {
-          backgroundColor: "#ffffff",
+          backgroundColor: "transparent",
           border: "none",
-          borderBottom: "1px solid #e5e7eb",
-          color: "#111827",
-          transition: "all 0.2s ease",
+          borderBottom: "1.5px solid #f1f5f9",
+          color: "#64748b",
+          transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
           "&:hover": {
-            backgroundColor: "#f3f4f6",
-            color: "#2563eb",
+            backgroundColor: "#eef2ff",
+            color: "#4f46e5",
+            boxShadow: "inset 0 0 0 1px rgba(79, 70, 229, 0.1)",
+          },
+          "&:active": {
+            backgroundColor: "#e0e7ff",
+            transform: "scale(0.95)",
           },
           "&:last-child": {
             borderBottom: "none",
           },
           svg: {
             fill: "currentColor",
+            transition: "transform 0.2s ease",
+          },
+          "&:hover svg": {
+            transform: "scale(1.1)",
           },
         },
       },
 
-      // MiniMap styling - clean aesthetic
+      // MiniMap styling - premium aesthetic
       ".react-flow__minimap": {
-        backgroundColor: "#ffffff",
-        border: "1px solid #e5e7eb",
-        borderRadius: 8,
-        boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+        background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)",
+        border: "1.5px solid #e2e8f0",
+        borderRadius: 12,
+        boxShadow: `
+          0 8px 20px -4px rgba(15, 23, 42, 0.12),
+          0 4px 12px -2px rgba(15, 23, 42, 0.08)
+        `,
+        backdropFilter: "blur(8px)",
+        backgroundColor: "rgba(255, 255, 255, 0.9)",
       },
 
       ".react-flow__minimap-mask": {
-        fill: "rgba(37, 99, 235, 0.1)",
-        stroke: "#2563eb",
-        strokeWidth: 1,
+        fill: "rgba(79, 70, 229, 0.12)",
+        stroke: "#4f46e5",
+        strokeWidth: 2,
+        rx: 4,
       },
 
       ".react-flow__minimap-node": {
-        fill: "#2563eb",
-        stroke: "#1e40af",
-        strokeWidth: 1,
+        fill: "#4f46e5",
+        stroke: "#3730a3",
+        strokeWidth: 1.5,
+        rx: 2,
+        "&[data-selected='true']": {
+          fill: "#a855f7",
+          stroke: "#7c3aed",
+        },
       },
 
       // Background pattern
@@ -123,10 +180,10 @@ export const ReactFlowGlobalStyles = () => (
         backgroundColor: "transparent",
       },
 
-      // Selection box - blue
+      // Selection box - indigo
       ".react-flow__selection": {
-        backgroundColor: "rgba(37, 99, 235, 0.1)",
-        border: "1px dashed #2563eb",
+        backgroundColor: "rgba(79, 70, 229, 0.1)",
+        border: "1.5px dashed #4f46e5",
       },
 
       // Attribution

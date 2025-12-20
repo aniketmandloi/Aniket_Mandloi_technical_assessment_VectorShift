@@ -26,34 +26,83 @@ export const NodeCard = ({
   return (
     <Box
       sx={{
-        width: 260,
+        width: 280,
         minHeight: 120,
-        backgroundColor: "#ffffff",
-        border: selected ? `2px solid ${accentColor}` : "1px solid #e5e7eb",
-        borderRadius: 2,
         position: "relative",
-        transition: "all 0.2s ease",
+
+        // Layered background with subtle gradient
+        background: selected
+          ? `linear-gradient(135deg, ${accentColor}08 0%, #ffffff 100%)`
+          : "linear-gradient(135deg, #ffffff 0%, #fafafa 100%)",
+
+        // Sophisticated border system
+        border: selected
+          ? `2px solid ${accentColor}`
+          : "1.5px solid #e2e8f0",
+        borderRadius: 3,
+
+        // Multi-layer shadow system for depth
         boxShadow: selected
-          ? "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)"
-          : "0 1px 3px 0 rgb(0 0 0 / 0.1)",
+          ? `
+            0 0 0 3px ${accentColor}15,
+            0 10px 25px -5px ${accentColor}30,
+            0 4px 12px -2px ${accentColor}20
+          `
+          : `
+            0 1px 3px 0 rgba(15, 23, 42, 0.08),
+            0 0 0 1px rgba(15, 23, 42, 0.02)
+          `,
+
+        // Smooth transitions
+        transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+
         "&:hover": {
-          boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-          borderColor: selected ? accentColor : "#d1d5db",
+          borderColor: selected ? accentColor : "#cbd5e1",
+          boxShadow: selected
+            ? `
+              0 0 0 3px ${accentColor}20,
+              0 12px 30px -6px ${accentColor}35,
+              0 6px 16px -4px ${accentColor}25
+            `
+            : `
+              0 4px 12px -2px rgba(15, 23, 42, 0.12),
+              0 2px 8px -2px rgba(15, 23, 42, 0.08)
+            `,
+          transform: "translateY(-1px)",
+        },
+
+        "&:active": {
+          transform: "translateY(0)",
+          boxShadow: selected
+            ? `
+              0 0 0 3px ${accentColor}15,
+              0 4px 12px -2px ${accentColor}25
+            `
+            : `
+              0 1px 4px 0 rgba(15, 23, 42, 0.1)
+            `,
         },
       }}
     >
-      {/* Header with icon and title */}
+      {/* Header with gradient background */}
       <Box
         sx={{
-          px: 2,
-          py: 1.5,
-          borderBottom: "1px solid #e5e7eb",
-          backgroundColor: "#fafafa",
+          px: 2.5,
+          py: 2,
+          borderBottom: "1.5px solid",
+          borderColor: selected ? `${accentColor}20` : "#f1f5f9",
+
+          // Subtle gradient for visual interest
+          background: `linear-gradient(180deg,
+            ${accentColor}05 0%,
+            ${accentColor}02 100%
+          )`,
+
           display: "flex",
           alignItems: "center",
-          gap: 1.5,
-          borderTopLeftRadius: 2,
-          borderTopRightRadius: 2,
+          gap: 2,
+          borderTopLeftRadius: 12,
+          borderTopRightRadius: 12,
         }}
       >
         {IconComponent && (
@@ -62,30 +111,62 @@ export const NodeCard = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              width: 28,
-              height: 28,
-              borderRadius: 1,
-              backgroundColor: `${accentColor}15`,
+              width: 36,
+              height: 36,
+              borderRadius: 2,
+
+              // Vibrant gradient background for icon
+              background: `linear-gradient(135deg,
+                ${accentColor}20 0%,
+                ${accentColor}10 100%
+              )`,
+
               color: accentColor,
+
+              // Subtle shadow for depth
+              boxShadow: `
+                0 2px 8px -2px ${accentColor}30,
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.4)
+              `,
+
+              transition: "all 0.2s ease",
+
+              "&:hover": {
+                transform: "scale(1.05)",
+                boxShadow: `0 4px 12px -2px ${accentColor}40`,
+              },
             }}
           >
-            <IconComponent sx={{ fontSize: 16 }} />
+            <IconComponent sx={{ fontSize: 20 }} />
           </Box>
         )}
         <Typography
           variant="subtitle2"
           sx={{
-            color: "#111827",
-            fontWeight: 600,
-            fontSize: "0.875rem",
+            color: "#0f172a",
+            fontWeight: 700,
+            fontSize: "0.9375rem",
+            letterSpacing: "-0.01em",
           }}
         >
           {title}
         </Typography>
       </Box>
 
-      {/* Body content */}
-      <Box sx={{ p: 2 }}>{children}</Box>
+      {/* Body content with enhanced spacing */}
+      <Box
+        sx={{
+          p: 2.5,
+          backgroundColor: "#ffffff",
+          borderBottomLeftRadius: 12,
+          borderBottomRightRadius: 12,
+
+          // Subtle inner shadow for depth
+          boxShadow: "inset 0 1px 0 0 rgba(15, 23, 42, 0.03)",
+        }}
+      >
+        {children}
+      </Box>
     </Box>
   );
 };

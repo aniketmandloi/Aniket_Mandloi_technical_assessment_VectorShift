@@ -106,7 +106,7 @@ export const PipelineUI = () => {
           height: "100%",
           borderRadius: 0,
           overflow: "hidden",
-          backgroundColor: "#f5f7fa",
+          backgroundColor: "#f8fafc",
         }}
       >
         <ReactFlow
@@ -123,7 +123,13 @@ export const PipelineUI = () => {
           snapGrid={[gridSize, gridSize]}
           connectionLineType="smoothstep"
         >
-          <Background color="#d1d5db" gap={gridSize} size={1} />
+          <Background
+            color="#cbd5e1"
+            gap={gridSize}
+            size={1.5}
+            variant="dots"
+            style={{ opacity: 0.4 }}
+          />
           <Controls />
           <MiniMap />
         </ReactFlow>

@@ -19,7 +19,7 @@ export const NODE_DEFS = {
   customInput: {
     type: "customInput",
     label: "Input",
-    accentColor: "#2563eb", // blue
+    accentColor: "#3b82f6", // Blue-500 (Data Flow - Start)
     icon: "Input",
     handles: [
       {
@@ -56,7 +56,7 @@ export const NODE_DEFS = {
   llm: {
     type: "llm",
     label: "LLM",
-    accentColor: "#8b5cf6", // purple
+    accentColor: "#8b5cf6", // Violet-500 (Processing - AI)
     icon: "Psychology",
     handles: [
       {
@@ -86,7 +86,7 @@ export const NODE_DEFS = {
   customOutput: {
     type: "customOutput",
     label: "Output",
-    accentColor: "#10b981", // green
+    accentColor: "#6366f1", // Indigo-500 (Data Flow - End)
     icon: "Output",
     handles: [
       {
@@ -123,7 +123,7 @@ export const NODE_DEFS = {
   text: {
     type: "text",
     label: "Text",
-    accentColor: "#f59e0b", // amber
+    accentColor: "#a855f7", // Purple-500 (Processing - Content)
     icon: "TextFields",
     // Note: handles are managed dynamically by TextNodeBody
     // Variable handles are created on the left for each {{variable}}
@@ -143,7 +143,7 @@ export const NODE_DEFS = {
   math: {
     type: "math",
     label: "Math",
-    accentColor: "#ec4899", // pink
+    accentColor: "#14b8a6", // Teal-500 (Logic - Precise)
     icon: "Calculate",
     handles: [
       {
@@ -187,7 +187,7 @@ export const NODE_DEFS = {
   merge: {
     type: "merge",
     label: "Merge",
-    accentColor: "#06b6d4", // cyan
+    accentColor: "#06b6d4", // Cyan-500 (Logic - Combine)
     icon: "CallMerge",
     handles: [
       {
@@ -217,7 +217,7 @@ export const NODE_DEFS = {
   template: {
     type: "template",
     label: "Template",
-    accentColor: "#84cc16", // lime
+    accentColor: "#c084fc", // Purple-400 (Processing - Lighter)
     icon: "Article",
     handles: [
       {
@@ -243,7 +243,7 @@ export const NODE_DEFS = {
   httpRequest: {
     type: "httpRequest",
     label: "HTTP Request",
-    accentColor: "#f97316", // orange
+    accentColor: "#f97316", // Orange-500 (External - Warm)
     icon: "Http",
     handles: [
       {
@@ -282,7 +282,7 @@ export const NODE_DEFS = {
   delay: {
     type: "delay",
     label: "Delay",
-    accentColor: "#a855f7", // violet
+    accentColor: "#f59e0b", // Amber-500 (Time - Attention)
     icon: "Schedule",
     handles: [
       {

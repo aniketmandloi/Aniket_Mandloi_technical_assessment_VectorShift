@@ -78,19 +78,61 @@ export const SubmitButton = () => {
         onClick={handleSubmit}
         sx={{
           position: "fixed",
-          bottom: 24,
-          right: 24,
-          minWidth: 180,
-          fontWeight: 600,
-          boxShadow:
-            "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+          bottom: 32,
+          right: 32,
+          minWidth: 200,
+          px: 4,
+          py: 1.75,
+
+          fontWeight: 700,
+          fontSize: "1rem",
+          letterSpacing: "-0.01em",
+
+          // Vibrant gradient
+          background: "linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)",
+
+          borderRadius: 3,
+
+          // Multi-layer shadow with glow
+          boxShadow: `
+            0 16px 32px -8px rgba(79, 70, 229, 0.4),
+            0 8px 20px -4px rgba(79, 70, 229, 0.3),
+            0 0 0 1px rgba(79, 70, 229, 0.1),
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.2)
+          `,
+
+          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+
           "&:hover": {
-            boxShadow:
-              "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+            background: "linear-gradient(135deg, #3730a3 0%, #312e81 100%)",
+            boxShadow: `
+              0 20px 40px -10px rgba(79, 70, 229, 0.5),
+              0 12px 28px -6px rgba(79, 70, 229, 0.35),
+              0 0 0 1px rgba(79, 70, 229, 0.15),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.25)
+            `,
+            transform: "translateY(-2px) scale(1.02)",
           },
+
+          "&:active": {
+            transform: "translateY(0) scale(0.98)",
+            boxShadow: `
+              0 8px 20px -4px rgba(79, 70, 229, 0.35),
+              0 4px 12px -2px rgba(79, 70, 229, 0.25),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.15)
+            `,
+          },
+
           "&:disabled": {
-            opacity: 0.7,
+            background: "linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%)",
+            boxShadow: "0 4px 12px -2px rgba(15, 23, 42, 0.15)",
+            opacity: 1,
           },
+
+          // Loading animation
+          ...(loading && {
+            animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+          }),
         }}
       >
         {loading ? "Running..." : "Run Pipeline"}

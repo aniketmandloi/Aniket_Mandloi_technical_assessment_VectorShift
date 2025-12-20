@@ -29,9 +29,12 @@ export const TopNavBar = () => {
       position="static"
       elevation={0}
       sx={{
-        backgroundColor: "#ffffff",
-        borderBottom: "1px solid #e5e7eb",
-        color: "#111827",
+        background: "linear-gradient(180deg, #ffffff 0%, #fafafa 100%)",
+        backdropFilter: "blur(8px)",
+        backgroundColor: "rgba(255, 255, 255, 0.9)",
+        borderBottom: "1.5px solid #e2e8f0",
+        boxShadow: "0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px 0 rgba(15, 23, 42, 0.02)",
+        color: "#0f172a",
       }}
     >
       <Toolbar sx={{ minHeight: "64px", px: 3, gap: 3 }}>
@@ -50,10 +53,10 @@ export const TopNavBar = () => {
               href="#"
               underline="hover"
               sx={{
-                color: "#6b7280",
+                color: "#64748b",
                 fontSize: "0.875rem",
                 "&:hover": {
-                  color: "#2563eb",
+                  color: "#4f46e5",
                 },
               }}
             >
@@ -61,7 +64,7 @@ export const TopNavBar = () => {
             </Link>
             <Typography
               sx={{
-                color: "#111827",
+                color: "#0f172a",
                 fontSize: "0.875rem",
                 fontWeight: 500,
               }}
@@ -72,9 +75,10 @@ export const TopNavBar = () => {
           <Typography
             variant="h6"
             sx={{
-              fontWeight: 600,
+              fontWeight: 700,
               fontSize: "1.125rem",
-              color: "#111827",
+              color: "#0f172a",
+              letterSpacing: "-0.01em",
             }}
           >
             New workflow - {formattedDate} {formattedTime}
@@ -87,21 +91,34 @@ export const TopNavBar = () => {
             value={0}
             sx={{
               minHeight: "auto",
+              "& .MuiTabs-flexContainer": {
+                gap: 0.5,
+              },
               "& .MuiTab-root": {
                 minHeight: "auto",
-                py: 1.5,
-                px: 2,
+                py: 1.25,
+                px: 2.5,
                 textTransform: "none",
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                color: "#6b7280",
+                fontSize: "0.9375rem",
+                fontWeight: 600,
+                color: "#64748b",
+                borderRadius: 2,
+                transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+                "&:hover": {
+                  color: "#4f46e5",
+                  backgroundColor: "#eef2ff",
+                },
                 "&.Mui-selected": {
-                  color: "#111827",
+                  color: "#4f46e5",
+                  backgroundColor: "#eef2ff",
+                  boxShadow: `
+                    inset 0 2px 4px 0 rgba(79, 70, 229, 0.08),
+                    0 1px 2px 0 rgba(79, 70, 229, 0.06)
+                  `,
                 },
               },
               "& .MuiTabs-indicator": {
-                backgroundColor: "#2563eb",
-                height: 2,
+                display: "none",
               },
             }}
           >
@@ -115,11 +132,11 @@ export const TopNavBar = () => {
           <Button
             variant="outlined"
             sx={{
-              color: "#374151",
-              borderColor: "#d1d5db",
+              color: "#64748b",
+              borderColor: "#cbd5e1",
               "&:hover": {
-                borderColor: "#9ca3af",
-                backgroundColor: "#f9fafb",
+                borderColor: "#94a3b8",
+                backgroundColor: "#f8fafc",
               },
             }}
           >
@@ -127,9 +144,33 @@ export const TopNavBar = () => {
           </Button>
           <Button
             variant="contained"
-            color="secondary"
             sx={{
-              fontWeight: 600,
+              fontWeight: 700,
+              px: 3,
+              py: 1,
+              background: "linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)",
+              boxShadow: `
+                0 4px 12px -2px rgba(20, 184, 166, 0.35),
+                0 2px 6px -2px rgba(20, 184, 166, 0.25),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.2)
+              `,
+              transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+              "&:hover": {
+                background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)",
+                boxShadow: `
+                  0 6px 16px -4px rgba(20, 184, 166, 0.45),
+                  0 4px 10px -2px rgba(20, 184, 166, 0.3),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.25)
+                `,
+                transform: "translateY(-1px)",
+              },
+              "&:active": {
+                transform: "translateY(0)",
+                boxShadow: `
+                  0 2px 8px -2px rgba(20, 184, 166, 0.3),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.15)
+                `,
+              },
             }}
           >
             Save
@@ -138,8 +179,8 @@ export const TopNavBar = () => {
             variant="outlined"
             disabled
             sx={{
-              color: "#9ca3af",
-              borderColor: "#e5e7eb",
+              color: "#94a3b8",
+              borderColor: "#e2e8f0",
             }}
           >
             Draft
